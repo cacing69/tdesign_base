@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tdesign_base/router.dart';
 import 'package:tdesign_flutter/tdesign_flutter.dart';
 
 void main() {
@@ -13,9 +14,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     TDThemeData theme = TDThemeData.defaultData();
 
-    var delegate = IntlResourceDelegate(context);
+    // var delegate = IntlResourceDelegate(context);
 
-    return MaterialApp(
+    return MaterialApp.router(
       locale: Locale("en"),
       title: 'Flutter Demo',
       // theme: ThemeData(
@@ -40,14 +41,14 @@ class MyApp extends StatelessWidget {
         extensions: [theme],
         colorScheme: ColorScheme.light(primary: theme.brandNormalColor),
       ),
-      home: const MyHomePage(title: 'TDesign Base'),
+      routerConfig: router,
     );
   }
 }
 
-/// Internationalization resource delegate
-class IntlResourceDelegate extends TDResourceDelegate {
-  IntlResourceDelegate(this.context);
+// / Internationalization resource delegate
+class EnglishResourceDelegate extends TDResourceDelegate {
+  EnglishResourceDelegate(this.context);
 
   BuildContext context;
 
@@ -57,10 +58,154 @@ class IntlResourceDelegate extends TDResourceDelegate {
   }
 
   @override
-  String get cancel => AppLocalizations.of(context)!.cancel;
+  String get cancel => "Cancel";
 
   @override
-  String get confirm => AppLocalizations.of(context)!.confirm;
+  String get confirm => "Confirm";
+
+  @override
+  String get april => "April";
+
+  @override
+  String get august => "August";
+
+  @override
+  String get back => "Back";
+
+  @override
+  String get badgeZero => "0";
+
+  @override
+  String get cascadeLabel => "cascadeLabel";
+
+  @override
+  String get close => "Close";
+
+  @override
+  String get completeRefresh => "Refresh complete";
+
+  @override
+  String get dateLabel => "";
+
+  @override
+  String get days => "Days";
+
+  @override
+  String get december => "December";
+
+  @override
+  String get end => "End";
+
+  @override
+  String get february => "February";
+
+  @override
+  String get friday => "Friday";
+
+  @override
+  String get hours => "Hours";
+
+  @override
+  String get january => "January";
+
+  @override
+  String get july => "July";
+
+  @override
+  String get june => "June";
+
+  @override
+  String get knew => "Known";
+
+  @override
+  String get loading => "Loading...";
+
+  @override
+  String get loadingWithPoint => "Loading...";
+
+  @override
+  String get march => "March";
+
+  @override
+  String get may => "May";
+
+  @override
+  String get milliseconds => "ms";
+
+  @override
+  String get minutes => "Minutes";
+
+  @override
+  String get monday => "Monday";
+
+  @override
+  String get monthLabel => "";
+
+  @override
+  String get notRated => "Not rated";
+
+  @override
+  String get november => "November";
+
+  @override
+  String get october => "October";
+
+  @override
+  String get open => "Open";
+
+  @override
+  String get other => "Other";
+
+  @override
+  String get pullToRefresh => "Pull to refresh";
+
+  @override
+  String get refreshing => "Refreshing...";
+
+  @override
+  String get releaseRefresh => "Release to refresh";
+
+  @override
+  String get reset => "Reset";
+
+  @override
+  String get saturday => "Saturday";
+
+  @override
+  String get seconds => "Seconds";
+
+  @override
+  String get september => "September";
+
+  @override
+  String get start => "Start";
+
+  @override
+  String get sunday => "Sunday";
+
+  @override
+  String get thursday => "Thursday";
+
+  @override
+  String get time => "Time";
+
+  @override
+  String get top => "Top";
+
+  @override
+  String get tuesday => "Tuesday";
+
+  @override
+  String get wednesday => "Wednesday";
+
+  @override
+  String get weeksLabel => "";
+
+  @override
+  String get year => "Year";
+
+  @override
+  String get yearLabel => "";
 }
 
 class MyHomePage extends StatefulWidget {
@@ -95,7 +240,7 @@ class _MyHomePageState extends State<MyHomePage> {
     // });
     TDPicker.showDatePicker(
       context,
-      title: 'Test',
+      title: 'Select Date',
       onConfirm: (selected) {
         // setState(() {
         //   selected_1 =
@@ -111,6 +256,12 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   Widget build(BuildContext context) {
+    var delegate = EnglishResourceDelegate(context);
+
+    TDTheme.setResourceBuilder(
+      (context) => delegate..updateContext(context),
+      needAlwaysBuild: true, // supaya update context setiap build
+    );
     // This method is rerun every time setState is called, for instance as done
     // by the _incrementCounter method above.
     //
@@ -147,6 +298,37 @@ class _MyHomePageState extends State<MyHomePage> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
             const Text('You have pushed the button this many times:'),
+            SizedBox(height: 10),
+            TDButton(
+              text: 'Check',
+              size: TDButtonSize.medium,
+              type: TDButtonType.fill,
+              shape: TDButtonShape.rectangle,
+              theme: TDButtonTheme.light,
+              onTap: () {
+                // TDToast.showText('Check', context: context);
+                TDMessage.showMessage(
+                  context: context,
+                  content: "Lorem ipsum dolor sit amet",
+                  visible: true,
+                  icon: true,
+                  theme: MessageTheme.info,
+                  duration: 3000,
+                  closeBtn: true,
+                  link: MessageLink(
+                    name: '按钮',
+                    uri: Uri.parse('www.example.com'),
+                  ),
+                  onCloseBtnClick: () {
+                    // print('Close button clicked!');
+                    TDToast.showText('onCloseBtnClick', context: context);
+                  },
+                  onDurationEnd: () {
+                    debugPrint('message end');
+                  },
+                );
+              },
+            ),
             Text(
               '$_counter',
               style: Theme.of(context).textTheme.headlineMedium,
